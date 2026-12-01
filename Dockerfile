@@ -23,6 +23,16 @@ RUN set -eu; \
     visudo -cf /etc/sudoers.d/omp-kali && \
     rm -rf /var/lib/apt/lists/*
 
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends kali-tools-vulnerability \
+    kali-tools-vulnerability \
+    kali-tools-web \
+    kali-tools-post-exploitation \
+    kali-tools-exploitation \
+    kali-tools-passwords \
+    kali-tools-forensics && \
+    rm -rf /var/lib/apt/lists/*
+
 COPY provisioning/ /tmp/omp-kali/provisioning/
 
 RUN set -eu; \
